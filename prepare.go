@@ -30,7 +30,7 @@ type Zone struct {
 }
 
 func zones(epoch int64) []Zone {
-	z := []Zone{{"cottages", "Заброшенные дачи", "Пылевой фронт", "Бегуны", "Лом и детали", 0, false}, {"marsh", "Ржавые болота", "Едкий туман", "Прыгуны", "Биоматериалы и реагенты", 0, false}, {"station", "Старая подстанция", "Сухая гроза", "Засадник", "Детали и электрические артефакты", 0, false}}
+	z := []Zone{{"cottages", "Заброшенные поселки", "Пылевой фронт", "Бегуны", "Лом и детали", 0, false}, {"marsh", "Ржавые болота", "Едкий туман", "Прыгуны", "Биоматериалы и реагенты", 0, false}, {"station", "Старая подстанция", "Сухая гроза", "Засадник", "Детали и электрические артефакты", 0, false}}
 	if epoch%4 == 1 {
 		z[1].Weather = "Сухая гроза"
 		z[1].Mutant = "Бегуны"
@@ -45,7 +45,7 @@ func zones(epoch int64) []Zone {
 }
 func world(n time.Time, u time.Duration) any {
 	e := n.Unix() / 300
-	return map[string]any{"forecast": e, "issued_at": time.Unix(e*300, 0).UTC(), "refresh_at": time.Unix((e+1)*300, 0).UTC(), "zones": zones(e), "loot_prices": prices, "gear": items, "durations": durations, "unit_seconds": u.Seconds(), "mass_limit": 10, "volume_limit": 9, "tutorial": []string{"Начните на дачах: плащ закрывает пыль, карабин с магазином сдерживает бегунов.", "Сравните два комплекта через preview. Оставьте место под добычу.", "Если нет денег, идите на дачи осторожно даже без вещей. Вернувшись, продайте лом."}}
+	return map[string]any{"forecast": e, "issued_at": time.Unix(e*300, 0).UTC(), "refresh_at": time.Unix((e+1)*300, 0).UTC(), "zones": zones(e), "loot_prices": prices, "gear": items, "durations": durations, "unit_seconds": u.Seconds(), "mass_limit": 10, "volume_limit": 9, "tutorial": []string{"Начните в Заброшенных поселках: плащ закрывает пыль, карабин с магазином сдерживает бегунов.", "Сравните два комплекта через preview. Оставьте место под добычу.", "Если нет денег, идите в поселки осторожно даже без вещей. Вернувшись, продайте лом."}}
 }
 
 var durations = map[string]int{"short": 1, "standard": 2, "long": 3}
